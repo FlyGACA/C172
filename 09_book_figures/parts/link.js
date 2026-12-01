@@ -7,6 +7,8 @@
 
 export const VIEWS = ['alone', 'place', '3d'];
 export const SCOPES = ['part', 'system', 'aircraft'];
+/** Where the 3D view stands the aircraft; the airfield is the default and is left out of a link. */
+export const SETTINGS = ['airfield', 'hangar'];
 /** A part's name in the model; the same pattern as 08_realistic_digital_twin/js/deeplink.js. */
 export const PART_NAME = /^[A-Z][A-Z0-9_]*(\.[A-Za-z0-9_]+)+$/;
 const MAX_PART = 120;
@@ -15,10 +17,10 @@ const SHOWN = 80; // how much of a rejected value is repeated back
 /**
  * @param {URLSearchParams} params
  * @param {(id: string) => boolean} has  whether the catalogue has a part with this name
- * @returns {{ part: string|null, view: string, scope: string, rejected: { key: string, value: string, reason: string }[] }}
+ * @returns {{ part: string|null, view: string, scope: string, setting: string, rejected: { key: string, value: string, reason: string }[] }}
  */
 export function parseLink(params, has) {
-  const link = { part: null, view: 'alone', scope: 'part', rejected: [] };
+  const link = { part: null, view: 'alone', scope: 'part', setting: 'airfield', rejected: [] };
   const reject = (key, value, reason) => link.rejected.push({ key, value: String(value).slice(0, SHOWN), reason });
   const one = (key) => {
     const all = params.getAll(key);
@@ -26,7 +28,7 @@ export function parseLink(params, has) {
     if (all.length > 1) { reject(key, all.join(','), 'given more than once'); return null; }
     return all[0];
   };
-  const part = one('part'), view = one('view'), scope = one('scope');
+  const part = one('part'), view = one('view'), scope = one('scope'), setting = one('setting');
   if (part !== null) {
     if (part.length > MAX_PART || !PART_NAME.test(part)) reject('part', part, 'not a part name');
     else if (!has(part)) reject('part', part, 'no such part in the catalogue');
@@ -35,6 +37,7 @@ export function parseLink(params, has) {
   if (link.part === null) {
     if (view !== null) reject('view', view, 'a view needs a part');
     if (scope !== null) reject('scope', scope, 'a scope needs a part');
+    if (setting !== null) reject('setting', setting, 'a setting needs a part');
     return link;
   }
   if (view !== null) { if (VIEWS.includes(view)) link.view = view; else reject('view', view, 'no such view'); }
@@ -43,14 +46,20 @@ export function parseLink(params, has) {
     else if (link.view !== '3d') reject('scope', scope, 'a scope applies to the 3D view only');
     else link.scope = scope;
   }
+  if (setting !== null) {
+    if (!SETTINGS.includes(setting)) reject('setting', setting, 'no such setting');
+    else if (link.view !== '3d') reject('setting', setting, 'a setting applies to the 3D view only');
+    else link.setting = setting;
+  }
   return link;
 }
 
 /** The query values of a link to a part, in order. Defaults are left out. */
-export function linkPairs({ part, view = 'alone', scope = 'part' }) {
+export function linkPairs({ part, view = 'alone', scope = 'part', setting = 'airfield' }) {
   const pairs = [['part', part]];
   if (view !== 'alone') pairs.push(['view', view]);
   if (view === '3d' && scope !== 'part') pairs.push(['scope', scope]);
+  if (view === '3d' && setting !== 'airfield') pairs.push(['setting', setting]);
   return pairs;
 }
 

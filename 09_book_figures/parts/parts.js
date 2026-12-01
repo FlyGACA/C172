@@ -122,11 +122,11 @@ addEventListener('keydown', (e) => { if (e.key === '/' && !e.ctrlKey && !e.metaK
 // The address of what is open. It is written as the reader moves, with no step added to the browser's history, and
 // taken away when the part is closed.
 const here = () => location.href.split(/[?#]/)[0];
-const open_ = () => ($('dlg').open && shown[cur]) ? { part: shown[cur].id, view, scope } : null;
+const open_ = () => ($('dlg').open && shown[cur]) ? { part: shown[cur].id, view, scope, setting: settingFor() } : null;
 function sync() {
   try {
     const url = new URL(location.href), now = open_();
-    for (const k of ['part', 'view', 'scope', 'q', 'system', 'source', 'pose', 'moved']) url.searchParams.delete(k);
+    for (const k of ['part', 'view', 'scope', 'setting', 'q', 'system', 'source', 'pose', 'moved']) url.searchParams.delete(k);
     for (const [k, v] of [...listPairs(filters()), ...(now ? [...linkPairs(now), ...posePairsNow()] : [])]) url.searchParams.set(k, v);
     history.replaceState(null, '', url.pathname + url.search + url.hash);
   } catch { /* an address that cannot be changed, such as a file opened from disk, is left as it is */ }
@@ -389,7 +389,7 @@ function pick(event) {
   open(shown.indexOf(p));
 }
 document.querySelectorAll('[data-scope]').forEach((b) => { b.onclick = () => { scope = b.dataset.scope; document.querySelectorAll('[data-scope]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); if (view === '3d') show3d(); sync(); }; });
-$('setting').onchange = () => { chosenSetting = true; setting = $('setting').value; if (T) backdrop(); };
+$('setting').onchange = () => { chosenSetting = true; setting = $('setting').value; if (T) backdrop(); sync(); };
 $('bsolid').onclick = () => { solid = !solid; $('bsolid').setAttribute('aria-pressed', String(solid)); if (T) paint(); };
 $('bfit').onclick = () => { if (T) fit(scope === 'aircraft' || (scope === 'system' && pull > 0)); };
 $('spread').oninput = () => { pull = $('spread').value / 100; if (T) paint(); };
@@ -645,6 +645,7 @@ if (offline.supported()) {
   if (p) {
     if (!shown.includes(p)) { setFilters({}); render(); }
     view = link.view; scope = link.scope; solid = scope === 'aircraft'; quiet = false; $('bsolid').setAttribute('aria-pressed', String(solid));
+    if (view === '3d' && link.setting !== 'airfield') { chosenSetting = true; setting = link.setting; $('setting').value = setting; }
     if (view === '3d') applyPose(parsePose(params, CONTROLS, (id) => entry.has(id)));   // before the window opens, which writes the address
     document.querySelectorAll('[data-scope]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.scope === scope)));
     open(shown.indexOf(p));
