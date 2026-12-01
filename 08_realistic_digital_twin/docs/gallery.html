@@ -19,7 +19,8 @@
   .bar a, .bar button { color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 12px; text-decoration:none; font:inherit; cursor:pointer; }
   .logo { color:var(--gold); font-weight:800; }
   .note { border-inline-start:3px solid var(--gold); padding:8px 12px; color:var(--mute); background:var(--card); border-radius:8px; }
-  [data-lang=en] .ar, [data-lang=ar] .en-only { display:none; }
+  [data-lang=en] .ar, [data-lang=ar] .en-only, [data-lang=ar] .en { display:none; }
+  [data-lang=ar] .ar { color:inherit; font-weight:600; margin-inline-start:0; }
 </style>
 </head>
 <body data-lang="ar">
