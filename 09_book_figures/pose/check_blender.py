@@ -99,4 +99,34 @@ load()
 count, problems = ap.apply(pose_json("", "--scene", "takeoff"))
 report(count > 0 and not problems, f"takeoff scene applied to {count} parts, problems: {problems}")
 
+# The way back: pose the aircraft with apply_pose.py, measure it against the pristine file with dump_pose.py, and ask
+# pose_from_blender.mjs which controls that was. The link that comes out must be the link that went in.
+spec = importlib.util.spec_from_file_location("dump_pose", os.path.join(HERE, "dump_pose.py"))
+dp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(dp)
+
+
+def solve(measured):
+    path = os.path.join(os.environ.get("TMPDIR", "/tmp"), "check_blender_measured.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"parts": measured}, f)
+    out = subprocess.run(["node", os.path.join(HERE, "pose_from_blender.mjs"), path], capture_output=True, text=True, check=True)
+    os.remove(path)
+    return out.stdout.strip().removeprefix("pose="), out.stderr
+
+
+def pairs(query):
+    return sorted(query.split(",")) if query else []
+
+
+for query in ("pose=flaps:30,doorL:1", "pose=elevator:-0.6,aileron:-1,rudder:0.5,trim:0.3,flaps:25,doorR:0.5,baggage:1,cowl:0.7",
+              "pose=crank:200,throttle:0.4,mixture:0.9,ignition:1,fuelSel:-1,swBat:1,swNav:-1,swStrobe:1"):
+    load()
+    rest = dp.read_rest(os.path.abspath(dp.PRISTINE))
+    before = dp.measure(rest)
+    ap.apply(pose_json(query))
+    measured = dp.measure(rest)
+    got, note = solve(measured)
+    report(not before and pairs(got) == pairs(query.removeprefix("pose=")), f"round trip {query.removeprefix('pose=')} -> {got or '(nothing)'} | {note.strip().splitlines()[-1] if note.strip() else ''}")
+
 sys.exit(1 if failures else 0)
