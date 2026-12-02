@@ -21,6 +21,28 @@ into Blender's frame (the models' +Y up, +Z forward becomes Blender's +Z up, -Y 
 hinge, the engine and instruments about their spin axes, rods about the parent's z axis, sliding parts along their move, and dragged
 parts by the shift in the link.
 
+## And back: from Blender to a link
+
+Pose the aircraft in Blender (with `apply_pose.py`, or by hand), then turn it into a catalogue link:
+
+```bash
+# in Blender, with the posed aircraft open: measures how far every part has moved from the pristine file
+blender posed.blend --python 09_book_figures/pose/dump_pose.py -- measured.json
+# anywhere with Node 20: works out which controls that was
+node 09_book_figures/pose/pose_from_blender.mjs measured.json                       # prints  flaps:30,doorL:1,...
+node 09_book_figures/pose/pose_from_blender.mjs measured.json "<your catalogue link>"   # adds it to a link of yours
+```
+
+`dump_pose.py` compares each part with the pristine `C172N_realistic.blend` (matched by the `id` property) and writes how far it turned about
+its hinge or spin axis and how far it shifted; `pose_from_blender.mjs` finds, for each control, a part that only that control moves, and
+reads the control's setting from it, using the same numbers as the page. It then checks that the link it made reproduces what was measured.
+
+- Parts that no control explains (something you moved by hand, a dragged part, an instrument needle) are listed on the screen and left out.
+  Dragged parts (`&moved=`) and instruments are not read back.
+- A turn is only known to half a revolution, so the crank is read from the camshaft too; a whole engine cycle (crank 720) looks like rest.
+- A part that moved only because its parent did is measured too; the solver ignores it unless a control explains it.
+- It works if you move a part by hand to exactly the page's amount; a part left halfway reads as the nearest setting of its control.
+
 ## What it does not do
 
 - Lamps and spark plugs do not light: the glow is a property of the web page's materials, not of the Blender file.
@@ -30,8 +52,8 @@ parts by the shift in the link.
 ## Checked
 
 - `npm test` runs `tests/pose-tool.test.mjs`, which checks the converter against the page's own numbers and that `apply_pose.py` is
-  valid Python. It needs no Blender.
+  valid Python, and `tests/pose-back.test.mjs` that the way back gives the same link from the page's own numbers. Neither needs Blender.
 - `python3 09_book_figures/pose/check_blender.py` opens the real `.blend` with Blender's Python module (`pip install bpy`) and measures
-  the result: the elevator and left aileron trailing edges rise, the right aileron and the flaps fall, the rudder swings to the right,
+  the result, and takes three poses all the way back to the link that made them: the elevator and left aileron trailing edges rise, the right aileron and the flaps fall, the rudder swings to the right,
   the door opens, a piston slides one stroke, the throttle knob comes toward the pilot, and the airspeed needle turns. It was run
   once, with bpy 5.3 on Python 3.13, on 2026-12-01: all of those passed. Nothing has been looked at in Blender's window.
