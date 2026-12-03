@@ -114,6 +114,11 @@ body.page > main { flex: 1; }
   .parts-dlg.is-wide.has-slides .parts-big { block-size: 34dvh; }
   .parts-dlg.has-slides .parts-ctl { max-block-size: 48dvh; }
 }
+/* On a phone each group of view buttons stays on one row, its buttons sharing the width, instead of wrapping inside a rounded pill. */
+@media (max-width: 40rem) {
+  .parts-tools .ufuq-tabs { display: flex; inline-size: 100%; flex-wrap: nowrap; box-sizing: border-box; }
+  .parts-tools .ufuq-tabs .ufuq-tab { flex: 1 1 0; min-inline-size: 0; padding-inline: var(--ufuq-space-2); text-align: center; line-height: 1.2; }
+}
 /* The quiz, the trainer and the offline copy. A right or wrong answer is marked with a sign and a border, never by colour alone. */
 .parts-quiz { inline-size: min(44rem, calc(100vw - 1.5rem)); }
 .parts-ask { margin: 0; font-size: var(--ufuq-fs-lg); font-weight: var(--ufuq-fw-medium); }
