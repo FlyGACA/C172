@@ -1,8 +1,31 @@
 # FlyGACA — Cessna 172N Digital Twin
 
+[![CI](https://github.com/FlyGACA/C172/actions/workflows/ci.yml/badge.svg)](https://github.com/FlyGACA/C172/actions/workflows/ci.yml)
+[![Content gate](https://github.com/FlyGACA/C172/actions/workflows/qoder-gate.yml/badge.svg)](https://github.com/FlyGACA/C172/actions/workflows/qoder-gate.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Model and figures: all rights reserved](https://img.shields.io/badge/model%20%26%20figures-all%20rights%20reserved-lightgrey.svg)](LICENSING.md)
+[![Dependabot](https://img.shields.io/badge/Dependabot-enabled-brightgreen?logo=dependabot)](https://github.com/FlyGACA/C172/network/updates)
+
+<div dir="rtl">
+
+**التوأم الرقمي لطائرة سيسنا 172N** هو مشروع FlyGACA التعليمي ثلاثي الأبعاد: هيكل طائرة مبني في Blender بمرجع رسم المصنّع ثلاثي المناظر، وقمرة قيادة ومحرك مفصّلان في 1,198 جزءاً مسمّى، ونموذج طيران بست درجات حرية بأرقام مأخوذة من دليل التشغيل (POH) مع ثلاثة دروس طيران، وأشكال كتاب ودليل تدريب بالعربية والإنجليزية. الموقع: [c172.flygaca.com](https://c172.flygaca.com). كل ما هنا تقريب تعليمي وليس معتمداً للطيران أو الصيانة أو التدريب.
+
+</div>
+
 Canonical repository for the FlyGACA Cessna 172N educational 3D project (replaces `n172`).
 Reference aircraft: **Cessna 172N, 1979 model**, factory-standard educational baseline;
 the configuration of a specific serial number is not verified.
+
+**Contents:** [Quick start](#quick-start) · [The site](#the-site) · [Explore the model](#explore-the-model-and-its-references) · [Phases](#phases) · [Development](#development) · [Safety](#safety) · [Related repositories](#related-repositories) · [Contributing and security](#contributing-and-security) · [Independence and licence](#independence-and-licence)
+
+## Quick start
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000/08_realistic_digital_twin/ (Phase 7: /07_kinematic_twin/)
+```
+
+Rebuilding the model, the figures or running the tests needs Node and Python 3; the full command table is under [Development](#development).
 
 ## The site
 
@@ -31,11 +54,6 @@ limits, and the hand works the controls it can reach, on the model itself; those
 Nothing in the flight model or the seat is measured: [the survey that would change that](08_realistic_digital_twin/docs/10_flight_survey.md)
 is ready to receive an aircraft's numbers and has none.
 
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000/08_realistic_digital_twin/   (Phase 7: /07_kinematic_twin/)
-```
-
 ![Phase 8 exterior](08_realistic_digital_twin/docs/renders/phase8_front_quarter.png)
 
 ![Book figure S-4: major components of the aircraft](09_book_figures/out/preview/aircraft-exterior.en.png)
@@ -46,11 +64,11 @@ Start with [Phase 8](08_realistic_digital_twin/) for the Blender model or [Phase
 
 ```mermaid
 flowchart LR
-    N0["Three-view reference"]
-    N1["Blender airframe and systems"]
-    N2["GLB exports and browser viewer"]
-    N0 --> N1
-    N1 --> N2
+N0["Three-view reference"]
+N1["Blender airframe and systems"]
+N2["GLB exports and browser viewer"]
+N0 --> N1
+N1 --> N2
 ```
 
 ## Phases
@@ -128,16 +146,20 @@ Each subject has one home; the others link to it and copy from it unchanged.
 | [FlyGACA/saudi-airspace](https://github.com/FlyGACA/saudi-airspace) | Airspace: volumes, routes, waypoints, navaids, the map and the 3D viewer | The book figures draw on its data; the two sites link to each other in their footers |
 | [FlyGACA/UFUQ](https://github.com/FlyGACA/UFUQ) | The design system | `site/ufuq/`, copied unchanged |
 
+## Contributing and security
+
+One change per pull request, branched from `main` and named after the change; `main` is protected and every change arrives through a pull request. Any regulatory statement cites the exact GACAR part and section, and English and Arabic text are kept consistent. The organization's [CONTRIBUTING.md](https://github.com/FlyGACA/.github/blob/main/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](https://github.com/FlyGACA/.github/blob/main/CODE_OF_CONDUCT.md) and [SUPPORT.md](https://github.com/FlyGACA/.github/blob/main/SUPPORT.md) apply here.
+
+Never open a public issue for a vulnerability: use this repository's **Security** tab or email i@flygaca.com, as described in [SECURITY.md](SECURITY.md).
+
 ## Independence and licence
 
 FlyGACA is an independent educational project. It is not affiliated with, endorsed by or operated by the
 General Authority of Civil Aviation (GACA / الهيئة العامة للطيران المدني), Textron Aviation (Cessna) or Lycoming.
 Manufacturer and product names are used only to identify the aircraft the model describes; handbook values
-quoted here remain their publishers' material.
+quoted here remain their publishers' material. GACA ([gaca.gov.sa](https://gaca.gov.sa)) is always the authoritative source.
 
 The project's own code is released under the [MIT License](LICENSE). The three-dimensional model, the pictures
 made from it and the training handbook are not: all rights in them are reserved. [LICENSING.md](LICENSING.md)
 says which is which, and what holds for versions published before that change. Third-party material keeps
 its own licence, for example the vendored Three.js build (`08_realistic_digital_twin/vendor/three/LICENSE`).
-
-Security reports: see [SECURITY.md](SECURITY.md).
