@@ -145,6 +145,7 @@ Each subject has one home; the others link to it and copy from it unchanged.
 | [FlyGACA/airport](https://github.com/FlyGACA/airport) | Aerodromes: the AD 2 cards, diagrams and plates, their site and the atlas book | The cards began here and moved there on 17 November 2026; [`09_book_figures/atlas/`](09_book_figures/atlas/README.md) is the first batch, kept as a record. It copies this repository's drawing helpers unchanged |
 | [FlyGACA/saudi-airspace](https://github.com/FlyGACA/saudi-airspace) | Airspace: volumes, routes, waypoints, navaids, the map and the 3D viewer | The book figures draw on its data; the two sites link to each other in their footers |
 | [FlyGACA/UFUQ](https://github.com/FlyGACA/UFUQ) | The design system | `site/ufuq/`, copied unchanged |
+| [FlyGACA/Office](https://github.com/FlyGACA/Office) (private) | Company documents: the [repository roster](https://github.com/FlyGACA/Office/blob/main/contracts/repository-roster.json), [company facts](https://github.com/FlyGACA/Office/blob/main/01-governance/company-facts.md) and the [GACAR and AIP repository audit](https://github.com/FlyGACA/Office/blob/main/04-compliance-ksa/gacar-aip-repository-audit-2026-11-11.md) | The audit of 11 November 2026 covers this repository: it attaches no finding to it and records its educational scope, with no operational or training-credit approval. These links need access to the private repository |
 
 ## Contributing and security
 
