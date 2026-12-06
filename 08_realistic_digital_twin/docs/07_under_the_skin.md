@@ -161,3 +161,9 @@ model, and that the parts index is up to date.
    A new kind of run is checked once its name matches a pattern in `RUNS` (`validate_geometry.py`);
    name what it is joined to with `joins="PART.name,OTHER.*"` if that is not in its own assembly.
 4. `npm run build:model8 && npm run validate:geometry8 && npm run parts:index && npm run quality`.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+The structure and systems beneath the skin, opened up for Saudi learners who may one day maintain the fleets Vision 2030 is growing.

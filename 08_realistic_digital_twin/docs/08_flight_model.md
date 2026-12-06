@@ -343,3 +343,9 @@ lines, the vacuum gyros and the electrical system with their faults. Scenarios t
 | `noseSteerDeg` | 10 | POH | the rudder pedals turn the nose wheel about 10 degrees each side of centre | p.7-9 |
 | `flapRateDegS` | 5 | estimated | speed of the electric flaps (degrees per second): about eight seconds from up to full down |  |
 <!-- coefficients:end -->
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A flight model tied to the handbook's numbers, a small step toward the simulation know-how Vision 2030 hopes to build at home.

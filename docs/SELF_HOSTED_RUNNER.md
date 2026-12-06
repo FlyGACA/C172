@@ -25,3 +25,9 @@ code must not run on a private server.
 - Monitor disk space because Blender downloads, npm caches, screenshots, and rebuilt GLBs
   can accumulate quickly.
 - Never remove the fork-PR guard in `ci.yml` without an equivalent isolation boundary.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A build runner kept in-house, the local technical capability Vision 2030 wants Saudi teams to own.

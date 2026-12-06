@@ -46,3 +46,11 @@ Nothing below has been done, and none of it is done from this repository.
 ## Checks
 
 `npm test` runs `test/rental.test.mjs`: the pass and the session cannot be forged or stretched, only the home page and `site/` are open, a signed-out visitor never reaches a model file, a missing secret opens nothing, and the deploy config is not at the root. One pass string is pinned here and in the shop's tests, so the two sides cannot drift apart unnoticed.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Terms for renting the twin to schools and instructors, a home-grown digital service of the kind Vision 2030 encourages.
+
+شروط تأجير النموذج للمدارس والمدربين، خدمة رقمية محلية مما تشجعه رؤية 2030.

@@ -166,3 +166,9 @@ the aircraft stood on a blank white floor.
 - **Engine accessories** are placed from the POH system descriptions, not from the IPC; the
   O-320-H2AD-specific accessory case layout is representative.
 - **No flight dynamics**: control inputs move the surfaces and yokes; the airframe does not fly.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Validation against published data, so a digital twin made in the Kingdom earns the trust Vision 2030 expects of local engineering.

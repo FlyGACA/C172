@@ -160,3 +160,9 @@ model with their provenance. The readings that would improve the shape most, in 
    least 30 m with a long lens, with a levelled reference of known length in the frame;
 4. the height of the propeller hub and of the top of the fin above the ramp, with the aircraft at rest;
 5. the stations of the strut fittings, the main gear legs and the door posts.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Where the aircraft's outline comes from, written down so Saudi students learn to model from evidence, in the spirit of Vision 2030.

@@ -63,3 +63,9 @@ No Cessna drawings, Illustrated Parts Catalog, or Lycoming engineering drawings 
 - The livery is an original FlyGACA-style scheme, not a reproduction of a Cessna factory paint scheme.
 - The reference photographs remain in the historical phases and are not redistributed in Phase 8.
 - three.js is MIT-licensed and vendored with its licence file.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+An honest audit of what the twin had and what it lacked, the evidence-first engineering Vision 2030 asks of Saudi builders.

@@ -66,3 +66,9 @@ user can override it.
    load, desktop and mobile measurements, documented limitations.
 
 `03_validation_report.md` records what each delivery actually achieved.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+The architecture behind a Saudi-built aircraft model, planned milestone by milestone the way Vision 2030 plans its own goals.

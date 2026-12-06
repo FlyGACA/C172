@@ -147,3 +147,11 @@ knots there says little.
 | `scripts/flight_survey.mjs` | The commands above, and the tables of this page. |
 | `shared/js/flight.js` (`applyMeasured`), `js/seat.js` (`applyMeasuredSeat`) | The numbers that take a measurement. |
 | `tests/survey.test.mjs` | The empty survey changes nothing; a sheet is read and checked; only verified ground and seat records replace numbers; flight records are compared at their conditions. |
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A survey of the aircraft and of the pilot's tasks, written for Saudi students in both languages, as Vision 2030's education goals intend.
+
+مسح للطائرة ولمهام الطيار بالعربية والإنجليزية، دعماً لأهداف التعليم في رؤية 2030.
