@@ -43,3 +43,9 @@ Keep the list of people in Cloudflare. Do not write addresses, account identifie
 ## What the pages do with it
 
 Behind Access, Cloudflare answers `/cdn-cgi/access/get-identity` with the signed-in person. `site/ufuq/ufuq.shell.js` reads it on the home page, shows the email in the header and reveals a sign-out link to `/cdn-cgi/access/logout`. In a local preview, or while the gate is not applied, that address does not answer and the header shows neither.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Who may see this Saudi engineering work and how, kept clear and deliberate, the responsible stewardship Vision 2030 expects.
