@@ -43,3 +43,9 @@ record, never in the page; change the wording in `content.mjs`, then rebuild.
 - No pilot or instructor has reviewed the text, and the Arabic has not had a native aviation reader.
 - The twin records only some of the handbook's emergency procedures and some rows of its performance figures; the page
   says so where it applies.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A C172N training handbook written in the Kingdom for Saudi student pilots, one textbook toward the locally produced curriculum Vision 2030 looks for.
