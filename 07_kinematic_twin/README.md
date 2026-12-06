@@ -107,3 +107,9 @@ the aircraft-specific POH/AFM and your instructor.
 2. IPC-based remodelling of engine accessories and firewall installations.
 3. Flight-dynamics layer (glide, climb performance from POH Section 5).
 4. Instructor/student progress tracking and integration on FlyGACA.com.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A kinematic twin of the trainer most Saudi pilots learn on, built in the Kingdom as a small piece of the engineering self-reliance Vision 2030 calls for.

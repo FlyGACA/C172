@@ -192,3 +192,9 @@ tests/test_ink.py          ink-line rules
   maintenance reference.
 - Arabic terminology follows the vocabulary already used in this repository and needs a native
   instructor's review before print.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Book figures rendered from the same model the handbook teaches, so a Saudi-authored aviation book can stand beside any in the world, as Vision 2030 would want.

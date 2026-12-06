@@ -29,3 +29,11 @@ It changes nothing, and exits with status 1 when anything needs a person to look
 Corrections go back into the source by hand, never into the sheet: part and system names that come from the Phase 8 viewer belong in
 `08_realistic_digital_twin/js/i18n.js`, the rest in the file the "Where" column names. Then make the sheet again and check the rows.
 Nothing here changes the Arabic or decides which wording is right.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Arabic review sheets for every plate, so the Arabic edition is checked as carefully as the English one, the equal footing Vision 2030 gives our language.
+
+أوراق مراجعة عربية لكل لوحة، لتُراجع النسخة العربية بنفس دقة الإنجليزية كما تستحق لغتنا في رؤية 2030.

@@ -31,3 +31,9 @@ A first batch (all 29 cards; `out/sheet-all.jpg` shows them together) for a sepa
 - Five pictures (Rabigh, Arar, Red Sea, Al Jouf, Yenbo) are joined from the scenes of more than one tile or pass (`ATLAS_MOSAIC=1`); a seam may show.
 - The ground of every card is brought to one range of lightness, and very strong colour is drawn in (`tone()` in `card.py`): the pictures are for orientation, not true colour.
 - No Arabic edition yet, no text beside the cards, no book around them.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Atlas plates of Saudi aerodromes and the terrain around them, drawn in the Kingdom so its pilots know their own ground, as Vision 2030's aviation ambitions require.

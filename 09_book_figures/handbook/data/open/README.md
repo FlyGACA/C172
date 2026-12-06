@@ -25,3 +25,9 @@
 To refresh: `python fetch_oeth_open.py [first date] [last date]`, then `python ../build_oeth_plan.py --check-picture` (needs numpy, pillow, scikit-image and shapely), look at `oeth_plan_check.png`, and rebuild the plates that draw the plan (18-1, 18-2, 18-7, 26-1). For the picture of the country: `python fetch_oeth_area_open.py`, then `python ../build_oeth_area.py --check-picture` (needs numpy, pillow and scikit-image), look at `oeth_area_check.jpg`, delete `../../renders/terrain-18-08-picture.png` (it is made once) and rebuild Figure 18-8. For the picture of the Red Sea coast: `python fetch_oers_area_open.py`, delete `../../renders/terrain-17-02-coast.png` and rebuild Figure 17-2. For the picture of Jeddah: `python fetch_oejn_area_open.py`, delete `../../renders/terrain-17-03-jeddah.png` and rebuild Figure 17-3. For the relief of the peninsula and the globe: `python fetch_arabia_open.py`, delete `../../renders/terrain-20-02-chart.png` and `terrain-20-02-globe.png`, and rebuild Figure 20-2.
 
 The elevation data agree with the AIP where the two can be compared: 1 877 ft at the Thumamah reference point (the AIP's elevation is 1 870 ft) and 1 867 and 1 854 ft at the two thresholds (1 870 and 1 868 ft). It is a radar survey flown in 2000, good to some tens of feet: it shows the shape of the country, not obstacles.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Open data behind the plates, kept separate and credited, because the open-knowledge habits Vision 2030 encourages start with saying where the numbers came from.

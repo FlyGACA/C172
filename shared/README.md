@@ -12,3 +12,9 @@ suites with `npm test`.
 lessons, and `flightdeck.js` the coupling of the flight model with the systems simulation. They are
 used by the Phase 8 viewer; `08_realistic_digital_twin/tests/flight.test.mjs` states the tolerances
 within which the model reproduces the Pilot's Operating Handbook.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Shared viewer modules reused across every phase of a Saudi engineering project, the build-once-use-everywhere efficiency Vision 2030 asks of the Kingdom's builders.
