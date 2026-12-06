@@ -57,3 +57,9 @@ reads the control's setting from it, using the same numbers as the page. It then
   the result, and takes three poses all the way back to the link that made them: the elevator and left aileron trailing edges rise, the right aileron and the flaps fall, the rudder swings to the right,
   the door opens, a piston slides one stroke, the throttle knob comes toward the pilot, and the airspeed needle turns. It was run
   once, with bpy 5.3 on Python 3.13, on 2026-12-01: all of those passed. Nothing has been looked at in Blender's window.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A single pose of the aircraft seen from the pilot's window, one of the small details that make a Saudi-made handbook feel real, in the craftsmanship spirit of Vision 2030.
