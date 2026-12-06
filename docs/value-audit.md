@@ -116,3 +116,11 @@ temperature), added to `CRUISE` in `shared/js/poh_tables.js`. The statements abo
   zero wind. It states no weight there either.
 - **Not read:** the fuel arm (the loading problem implies it but the page does not print it), the loading graph
   and the centre of gravity envelope charts (the limits are taken from the written text on p.2-7).
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A plain look at what this project is worth to learners and buyers, the commercial realism Vision 2030 asks of Saudi startups.
+
+نظرة واضحة لقيمة المشروع للمتعلمين والمشترين، بالواقعية التجارية التي تطلبها رؤية 2030 من الشركات الناشئة.
