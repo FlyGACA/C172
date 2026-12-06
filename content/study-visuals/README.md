@@ -80,3 +80,9 @@ for native review; it must not be treated as reviewed regulatory prose.
 
 `draft`. Figures are not linked from a published page yet; the funnel work that consumes them is
 still behind its own flags.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Study visuals of the C172 that teach without a word of either language, so every Saudi learner starts equal, in keeping with Vision 2030's goal of education for all.
