@@ -169,3 +169,9 @@ docs/                       audit, architecture, validation report, shape refere
 2. Equipment list of the actual aircraft → panel and avionics.
 3. Flight-dynamics layer (POH Section 5 performance) so the control surfaces fly the aircraft.
 4. Instructor/student progress tracking and integration on FlyGACA.com.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A realistic digital twin you can turn in the browser, built in Saudi Arabia so students here can study the aircraft up close, in the spirit of Vision 2030's investment in technical skills.
