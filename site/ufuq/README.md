@@ -9,3 +9,9 @@ Copied from [`FlyGACA/UFUQ`](https://github.com/FlyGACA/UFUQ) at version 0.4.0 o
 | `flygaca-mark.png` | `assets/mark/mark-full-colour.png` |
 
 The marks are never redrawn, recoloured or stretched. The C172 Twin mark stands alone in the header; the Fly GACA mark leads in the footer.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A vendored copy of the UFUQ design language, so this viewer looks like every other Saudi-made FlyGACA surface, the consistent identity Vision 2030 encourages local brands to keep.
