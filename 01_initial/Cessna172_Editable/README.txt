@@ -18,3 +18,6 @@ File -> Import -> glTF 2.0 -> select the .glb
 Select an object in Outliner -> Tab to Edit Mode, or use Object Mode to move/rotate or set materials.
 For animated control surfaces move each object's origin to its hinge then keyframe rotation.
 Modify Build_Editable_Cessna172.py to change source dimensions, paint and geometry, and rerun (requires numpy and trimesh).
+
+🇸🇦 صنع في المملكة العربية السعودية
+The first editable model in this project, the starting point of a Saudi engineering effort in the spirit of Vision 2030.
