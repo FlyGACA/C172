@@ -187,3 +187,9 @@ Not figures of the book: proposals for its cover and for pictures that open its 
 - For these pictures `blender/render_oeth.py` takes more for an aeroplane: the detailed model, an attitude about its own axes, the propeller turning, its lamps lit, materials that glow, the readings of its instruments (`pose`), and a camera or points given in the model's coordinates (see the top of the file). For a low light a plan can level the ground at a height of its own (`flatten` with `z`) and take the shadows of its flat pieces away (`flat_shadows`): the pavements lie 30 cm above the ground so that they show, and under a light 6 degrees high each edge threw a long black line. `blender/render_lineart.py` renders the model as a line drawing.
 - What is real in them: the model and its paint; the runway, its stopways, markings and lights (AD 2 OETH 2.12 and 2.14); the book's open ground plan; in the cockpit view the panel reads as it would there (1 870 ft, at rest, the runway's heading). What is drawn for the look: the hour, the sky, the compass rose and the track. The remake keeps the painted sky and mesas of the present cover.
 - Each picture's top melts into the cover page's own colour (`#06152a`): the page lays its picture 12 mm below its top edge, and a picture of another colour there would show a seam.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Handbook plates for a Saudi-written training book, produced locally rather than imported, the kind of home-grown educational content Vision 2030 encourages.
