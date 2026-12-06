@@ -164,3 +164,9 @@ The project's own code is released under the [MIT License](LICENSE). The three-d
 made from it and the training handbook are not: all rights in them are reserved. [LICENSING.md](LICENSING.md)
 says which is which, and what holds for versions published before that change. Third-party material keeps
 its own licence, for example the vendored Three.js build (`08_realistic_digital_twin/vendor/three/LICENSE`).
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Aviation engineering shared openly from Saudi Arabia, in the spirit of Vision 2030's investment in science, research and advanced skills.
