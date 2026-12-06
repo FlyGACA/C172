@@ -122,3 +122,9 @@ what was measured. None is today.
 | `js/survey.js` | A survey of the pilot in the seat, replacing the estimates ([10_flight_survey.md](10_flight_survey.md)). |
 | `tests/cockpit.test.mjs` | 11 tests: limits, eye, lean, reach; every control worked through all its positions. |
 | `tests/e2e.mjs` | In a browser, on the model: the eye at its place, the limits, the cabin clear of the eye, the reach of each control, and the controls worked with the pointer. |
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+The view from the left seat, recreated in the Kingdom for the student pilots Vision 2030 wants to train.
