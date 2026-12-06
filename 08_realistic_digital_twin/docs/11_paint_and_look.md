@@ -98,3 +98,9 @@ one if it has little memory or few processor cores); `?q=` chooses.
   tan: vinyl bolsters round pleated cloth, a two-tone liner, cut-pile carpet.
 - The baked shade is an approximation of soft light, not a measurement, and it does not change when a
   door opens or a part is taken away.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+Paint and finish matched to a real trainer, the craftsmanship Vision 2030 hopes Saudi digital creators will be known for.
