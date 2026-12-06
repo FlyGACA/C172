@@ -71,3 +71,9 @@ shaft stands. `npm run validate:geometry8` then says whether a line or a wire no
   aircraft are not reproduced. No registration is shown.
 - The wood grain of the subpanel, the ivory rocker switches, the moulded rims and the form of the control
   wheel are those of the late 1970s; their exact form is representative.
+
+---
+
+🇸🇦 صنع في المملكة العربية السعودية
+
+A cockpit rebuilt instrument by instrument, so learners in the Kingdom can study it before they fly, supporting Vision 2030's push for aviation skills.
