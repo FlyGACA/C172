@@ -12,44 +12,136 @@ body.page {
 }
 body.page > main { flex: 1; }
 
-/* The aircraft first. The render is cut out on a transparent ground and was lit
-   for a dark one, so the hero stays in the night theme in both themes. */
+/* The aircraft first: a headline, then the plate. The render is cut out on a
+   transparent ground and was lit for a dark one, so the hero stays in the night
+   theme in both themes. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
   gap: var(--ufuq-space-5);
-  padding-block: var(--ufuq-space-8);
+  padding-block: var(--ufuq-space-6) var(--ufuq-space-5);
   padding-inline: max(var(--ufuq-space-5), calc((100% - var(--ufuq-container)) / 2));
   background: linear-gradient(to bottom, var(--ufuq-bg), var(--ufuq-surface));
   color: var(--ufuq-text);
-  overflow: hidden;
 }
-.hero h1 { margin: var(--ufuq-space-1) 0 var(--ufuq-space-3); font-family: var(--ufuq-font-display); font-size: var(--ufuq-fs-display); line-height: var(--ufuq-lh-tight); }
-.hero-lead { max-inline-size: 46ch; margin: 0 0 var(--ufuq-space-5); color: var(--ufuq-text-muted); font-size: var(--ufuq-fs-lg); }
+.hero-head { display: grid; gap: var(--ufuq-space-4); }
+.hero h1 { margin: 0; font-family: var(--ufuq-font-display); font-size: var(--ufuq-fs-h1); line-height: var(--ufuq-lh-tight); text-wrap: balance; }
+.hero-lead { max-inline-size: 46ch; margin: 0 0 var(--ufuq-space-4); color: var(--ufuq-text-muted); font-size: var(--ufuq-fs-lg); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--ufuq-space-3); margin: 0; }
-.hero-art { display: block; }
-.hero-art > img { display: block; inline-size: 100%; block-size: auto; }
-/* The aircraft is drawn facing one way; it is a picture, so it is not mirrored in Arabic. */
+@media (min-width: 60rem) {
+  .hero { padding-block-start: var(--ufuq-space-7); }
+  .hero-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--ufuq-space-8); }
+  .hero h1 { font-size: var(--ufuq-fs-display); }
+  .hero-lead { font-size: var(--ufuq-fs-base); }
+}
 
-.home-body { display: grid; gap: var(--ufuq-space-8); padding-block: var(--ufuq-space-8); }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--ufuq-space-4); }
-.home-card { display: flex; flex-direction: column; }
-.home-card .ufuq-card__body { flex: 1; }
-.lessons { display: grid; gap: var(--ufuq-space-2); margin: 0 0 var(--ufuq-space-4); padding: 0; list-style: none; }
-.lessons > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ufuq-space-2); }
+/* The plate. Some of the aircraft's parts are called out on the picture, and each
+   name opens that part in the aircraft. The picture is drawn facing one way and is
+   not mirrored in Arabic, so the callouts are placed from its left and top edges
+   (physical, on purpose) while the text inside a name follows the language. */
+.plate { margin: 0; }
+.plate-stage, .plate-frame { position: relative; }
+.plate-art { display: block; border-radius: var(--ufuq-radius-md); }
+.plate-art > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  /* The render stops at the wing tips and at the edge of its ground: let both sides fade out instead of ending in a straight cut. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.plate-lines { display: none; }
+.plate-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1px solid var(--ufuq-bg);
+  border-radius: var(--ufuq-radius-pill);
+  background: var(--ufuq-gold);
+  color: var(--ufuq-bg);
+  font-size: var(--ufuq-fs-2xs);
+  font-weight: var(--ufuq-fw-bold);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+/* A narrow screen: the names are a numbered key under the picture. */
+.plate-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ufuq-space-1) var(--ufuq-space-4); margin: var(--ufuq-space-3) 0 0; padding: 0; list-style: none; }
+.plate-part { display: flex; align-items: baseline; gap: var(--ufuq-space-2); min-block-size: 2.5rem; padding-block: var(--ufuq-space-2); color: var(--ufuq-text); font-size: var(--ufuq-fs-sm); line-height: var(--ufuq-lh-snug); text-decoration: none; }
+.plate-part:hover { color: var(--ufuq-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.plate-part__n { flex: none; min-inline-size: 1.25rem; color: var(--ufuq-gold); font-weight: var(--ufuq-fw-bold); text-align: center; }
+.plate-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ufuq-space-1) var(--ufuq-space-5); margin-block-start: var(--ufuq-space-3); color: var(--ufuq-text-dim); font-size: var(--ufuq-fs-sm); }
+
+/* A wide screen: each name stands beside the picture's part, joined to it by a leader line. */
+@media (min-width: 48rem) {
+  /* The whole plate stays on the first screen: its width follows the height left under the headline. */
+  .plate { inline-size: min(100%, max(42rem, calc((100svh - 18.5rem) * 1.8))); margin-inline: auto; }
+  .plate-lines { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+  .plate-lines line { stroke: var(--ufuq-gold); stroke-width: 1; stroke-dasharray: 1; vector-effect: non-scaling-stroke; opacity: 0.7; }
+  .plate-lines line.is-on { stroke-width: 2; opacity: 1; }
+  .plate-pin { inline-size: 0.5rem; block-size: 0.5rem; font-size: 0; }
+  .plate-pin.is-on { outline: 2px solid var(--ufuq-gold); outline-offset: 2px; }
+  .plate-parts { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
+  /* The items stay in the list (and in the accessibility tree); each holds only its name, which is placed over the picture. */
+  .plate-parts > li { display: block; }
+  .plate-part {
+    position: absolute;
+    left: var(--lx);
+    top: var(--ly);
+    display: block;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: var(--room);
+    min-block-size: 0;
+    padding: var(--ufuq-space-1) var(--ufuq-space-2);
+    transform: translate(0, -50%);
+    pointer-events: auto;
+  }
+  .plate-part--left { transform: translate(-100%, -50%); text-align: right; }
+  .plate-part--right { text-align: left; }
+  .plate-part__n { display: none; }
+}
+/* The one moment of motion: on load, each leader line is drawn out from its part and its name appears. */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .plate-lines line { animation: plate-draw 0.5s var(--ufuq-ease) both; animation-delay: calc(0.3s + var(--i) * 0.12s); }
+  .plate-part { animation: plate-name 0.4s var(--ufuq-ease) both; animation-delay: calc(0.6s + var(--i) * 0.12s); }
+}
+@keyframes plate-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes plate-name { from { opacity: 0; } to { opacity: 1; } }
+
+/* Four ways in, set as a contents page: what it is, what you do there, where it opens. */
+.home-body { display: grid; gap: var(--ufuq-space-10); padding-block: var(--ufuq-space-8) var(--ufuq-space-10); }
+.ways { display: grid; }
+.way { display: grid; gap: var(--ufuq-space-3); padding-block: var(--ufuq-space-6); border-block-start: 1px solid var(--ufuq-border); }
+.way:last-child { border-block-end: 1px solid var(--ufuq-border); }
+.way > h2 { margin: 0; font-family: var(--ufuq-font-display); font-size: var(--ufuq-fs-h2); line-height: var(--ufuq-lh-heading); }
+.way-body { display: grid; gap: var(--ufuq-space-4); max-inline-size: 60ch; color: var(--ufuq-text-muted); }
+.way-body > p { margin: 0; }
+.way-actions { display: flex; flex-wrap: wrap; align-content: start; gap: var(--ufuq-space-2); }
+@media (min-width: 60rem) {
+  .way { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--ufuq-space-6); align-items: start; }
+  .way-actions { justify-content: flex-end; }
+}
+/* A lesson and the handbook pages it is checked against, joined by a dotted leader as in a contents page. */
+.lessons { display: grid; gap: var(--ufuq-space-2); margin: 0; padding: 0; list-style: none; color: var(--ufuq-text); }
+.lessons > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ufuq-space-2); }
+.lesson-dots { display: none; }
+@media (min-width: 36rem) {
+  .lessons > li { flex-wrap: nowrap; }
+  .lesson-dots { display: block; flex: 1; min-inline-size: var(--ufuq-space-5); border-block-end: 1px dotted var(--ufuq-border-strong); }
+}
+
 .honesty { max-inline-size: 80ch; }
+.archive { display: grid; gap: var(--ufuq-space-4); }
 .archive h2 { margin: 0 0 var(--ufuq-space-1); font-family: var(--ufuq-font-display); font-size: var(--ufuq-fs-h3); }
-.archive-note { margin: 0 0 var(--ufuq-space-4); color: var(--ufuq-text-muted); font-size: var(--ufuq-fs-sm); }
+.archive-note { margin: 0; color: var(--ufuq-text-muted); font-size: var(--ufuq-fs-sm); }
 .phases { display: grid; gap: var(--ufuq-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--ufuq-fs-sm); }
 .phases > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ufuq-space-3); padding-block-end: var(--ufuq-space-2); border-block-end: 1px solid var(--ufuq-border); }
 .phase-id { min-inline-size: 3ch; margin: 0; }
 .phase-date { margin-inline-start: auto; color: var(--ufuq-text-dim); }
-
-@media (max-width: 52rem) {
-  .hero { grid-template-columns: 1fr; padding-block: var(--ufuq-space-6); }
-  .hero-art { order: -1; }
-  .hero h1 { font-size: var(--ufuq-fs-h1); }
+@media (min-width: 60rem) {
+  .archive { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--ufuq-space-6); }
 }
 
 /* The full-colour C172 Twin mark has an Ivory feather and needs a dark ground;
