@@ -32,41 +32,57 @@
 </header>
 <main class="home">
   <section class="hero" data-theme="dark" aria-labelledby="home-title">
-    <div class="hero-text">
-      <p class="ufuq-eyebrow"><span class="ufuq-en">Fly GACA · Cessna 172N, 1979</span><span class="ufuq-ar" lang="ar">فلاي قاكا · سيسنا 172N، موديل 1979</span></p>
+    <div class="hero-head">
       <h1 id="home-title"><span class="ufuq-en">The whole aircraft, down to the last part</span><span class="ufuq-ar" lang="ar">الطائرة كاملة، حتى آخر قطعة</span></h1>
-      <p class="hero-lead"><span class="ufuq-en">An educational digital twin: the airframe, the cockpit and the engine, opened up system by system, and a flight model you can fly.</span><span class="ufuq-ar" lang="ar">توأم رقمي تعليمي: الهيكل والقمرة والمحرك، مفتوحة نظامًا نظامًا، ونموذج طيران يمكنك أن تطير به.</span></p>
-      <p class="hero-actions"><a class="ufuq-btn ufuq-btn--primary" href="08_realistic_digital_twin/index.html"><span class="ufuq-en">Open the aircraft</span><span class="ufuq-ar" lang="ar">افتح الطائرة</span></a><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html?mode=flight"><span class="ufuq-en">Fly it</span><span class="ufuq-ar" lang="ar">طِر بها</span></a></p>
+      <div class="hero-say">
+        <p class="hero-lead"><span class="ufuq-en">An educational digital twin: the airframe, the cockpit and the engine, opened up system by system, and a flight model you can fly.</span><span class="ufuq-ar" lang="ar">توأم رقمي تعليمي: الهيكل والقمرة والمحرك، مفتوحة نظامًا نظامًا، ونموذج طيران يمكنك أن تطير به.</span></p>
+        <p class="hero-actions"><a class="ufuq-btn ufuq-btn--primary" href="08_realistic_digital_twin/index.html"><span class="ufuq-en">Open the aircraft</span><span class="ufuq-ar" lang="ar">افتح الطائرة</span></a><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html?mode=flight"><span class="ufuq-en">Fly it</span><span class="ufuq-ar" lang="ar">طِر بها</span></a></p>
+      </div>
     </div>
-    <a class="hero-art" href="08_realistic_digital_twin/index.html" aria-label="افتح الطائرة" data-label-en="Open the aircraft" data-label-ar="افتح الطائرة"><img src="site/hero.webp" alt="" width="1440" height="800" fetchpriority="high"></a>
+    <!-- The plate: the aircraft with some of its parts called out, each a link that opens that part in the
+         aircraft. The callouts are filled in below from site/home-data.js; without it the picture stands alone. -->
+    <figure class="plate">
+      <div class="plate-stage">
+        <div class="plate-frame" id="plate-frame">
+          <a class="plate-art" href="08_realistic_digital_twin/index.html" aria-label="افتح الطائرة" data-label-en="Open the aircraft" data-label-ar="افتح الطائرة"><img src="site/hero.webp" alt="" width="1440" height="800" fetchpriority="high"></a>
+          <svg class="plate-lines" id="plate-lines" viewBox="0 0 1440 800" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <ol class="plate-parts" id="plate-parts" aria-label="القطع" data-label-en="Parts" data-label-ar="القطع"></ol>
+      </div>
+      <figcaption class="plate-caption"><span><span class="ufuq-en">Fly GACA · Cessna 172N, 1979</span><span class="ufuq-ar" lang="ar">فلاي قاكا · سيسنا 172N، موديل 1979</span></span><span id="parts" hidden></span></figcaption>
+    </figure>
   </section>
 
   <div class="ufuq-container home-body">
-  <section class="cards" aria-label="الوجهات" data-label-en="Destinations" data-label-ar="الوجهات">
-    <article class="ufuq-card home-card">
-      <p class="ufuq-eyebrow"><span class="ufuq-en">Exterior, engine, systems</span><span class="ufuq-ar" lang="ar">الخارج والمحرك والأنظمة</span></p>
-      <h2 class="ufuq-card__title"><span class="ufuq-en">The aircraft</span><span class="ufuq-ar" lang="ar">الطائرة</span></h2>
-      <p class="ufuq-card__body"><span class="ufuq-en">Turn it, open the cowl, explode the assembly, and select any part to read what it is.</span><span class="ufuq-ar" lang="ar">دوّرها وافتح غطاء المحرك وفكّك التجميع، واختر أي قطعة لتقرأ ما هي.</span> <span id="parts" hidden></span></p>
-      <div class="ufuq-card__actions"><a class="ufuq-btn ufuq-btn--primary" href="08_realistic_digital_twin/index.html"><span class="ufuq-en">Open</span><span class="ufuq-ar" lang="ar">افتح</span></a><a class="ufuq-btn ufuq-btn--quiet" href="08_realistic_digital_twin/index.html?mode=engine"><span class="ufuq-en">Engine</span><span class="ufuq-ar" lang="ar">المحرك</span></a><a class="ufuq-btn ufuq-btn--quiet" href="08_realistic_digital_twin/index.html?mode=systems"><span class="ufuq-en">Systems</span><span class="ufuq-ar" lang="ar">الأنظمة</span></a></div>
+  <section class="ways" aria-label="الوجهات" data-label-en="Destinations" data-label-ar="الوجهات">
+    <article class="way">
+      <h2><span class="ufuq-en">The aircraft</span><span class="ufuq-ar" lang="ar">الطائرة</span></h2>
+      <div class="way-body">
+        <p><span class="ufuq-en">Turn it, open the cowl, explode the assembly, and select any part to read what it is.</span><span class="ufuq-ar" lang="ar">دوّرها وافتح غطاء المحرك وفكّك التجميع، واختر أي قطعة لتقرأ ما هي.</span></p>
+      </div>
+      <div class="way-actions"><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html"><span class="ufuq-en">Open</span><span class="ufuq-ar" lang="ar">افتح</span></a><a class="ufuq-btn ufuq-btn--quiet" href="08_realistic_digital_twin/index.html?mode=engine"><span class="ufuq-en">Engine</span><span class="ufuq-ar" lang="ar">المحرك</span></a><a class="ufuq-btn ufuq-btn--quiet" href="08_realistic_digital_twin/index.html?mode=systems"><span class="ufuq-en">Systems</span><span class="ufuq-ar" lang="ar">الأنظمة</span></a></div>
     </article>
-    <article class="ufuq-card home-card">
-      <p class="ufuq-eyebrow"><span class="ufuq-en">Flight lessons</span><span class="ufuq-ar" lang="ar">دروس الطيران</span></p>
-      <h2 class="ufuq-card__title"><span class="ufuq-en">Fly it</span><span class="ufuq-ar" lang="ar">طِر بها</span></h2>
-      <p class="ufuq-card__body"><span class="ufuq-en">Each lesson is checked step by step against the handbook procedure.</span><span class="ufuq-ar" lang="ar">كل درس يُراجَع خطوة بخطوة وفق إجراء دليل الطائرة.</span></p>
-      <ul class="lessons" id="lessons"></ul>
-      <div class="ufuq-card__actions"><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html?mode=flight"><span class="ufuq-en">Free flight</span><span class="ufuq-ar" lang="ar">طيران حر</span></a></div>
+    <article class="way">
+      <h2><span class="ufuq-en">Fly it</span><span class="ufuq-ar" lang="ar">طِر بها</span></h2>
+      <div class="way-body">
+        <p><span class="ufuq-en">Each lesson is checked step by step against the handbook procedure.</span><span class="ufuq-ar" lang="ar">كل درس يُراجَع خطوة بخطوة وفق إجراء دليل الطائرة.</span></p>
+        <ul class="lessons" id="lessons"></ul>
+      </div>
+      <div class="way-actions"><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html?mode=flight"><span class="ufuq-en">Free flight</span><span class="ufuq-ar" lang="ar">طيران حر</span></a></div>
     </article>
-    <article class="ufuq-card home-card">
-      <p class="ufuq-eyebrow"><span class="ufuq-en">Cockpit</span><span class="ufuq-ar" lang="ar">القمرة</span></p>
-      <h2 class="ufuq-card__title"><span class="ufuq-en">The pilot's seat</span><span class="ufuq-ar" lang="ar">مقعد الطيار</span></h2>
-      <p class="ufuq-card__body"><span class="ufuq-en">Sit in the left seat: turn your head, lean, and work the controls and switches you can reach.</span><span class="ufuq-ar" lang="ar">اجلس في المقعد الأيسر: أدِر رأسك ومِل بجسمك، وحرّك أذرع التحكم والمفاتيح التي تصل إليها يدك.</span></p>
-      <div class="ufuq-card__actions"><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html?mode=cockpit"><span class="ufuq-en">Take the seat</span><span class="ufuq-ar" lang="ar">اجلس</span></a></div>
+    <article class="way">
+      <h2><span class="ufuq-en">The pilot's seat</span><span class="ufuq-ar" lang="ar">مقعد الطيار</span></h2>
+      <div class="way-body">
+        <p><span class="ufuq-en">Sit in the left seat: turn your head, lean, and work the controls and switches you can reach.</span><span class="ufuq-ar" lang="ar">اجلس في المقعد الأيسر: أدِر رأسك ومِل بجسمك، وحرّك أذرع التحكم والمفاتيح التي تصل إليها يدك.</span></p>
+      </div>
+      <div class="way-actions"><a class="ufuq-btn ufuq-btn--secondary" href="08_realistic_digital_twin/index.html?mode=cockpit"><span class="ufuq-en">Take the seat</span><span class="ufuq-ar" lang="ar">اجلس</span></a></div>
     </article>
-    <article class="ufuq-card home-card">
-      <p class="ufuq-eyebrow"><span class="ufuq-en">Renders and figures</span><span class="ufuq-ar" lang="ar">الصور والأشكال</span></p>
-      <h2 class="ufuq-card__title"><span class="ufuq-en">Parts and figures</span><span class="ufuq-ar" lang="ar">القطع والأشكال</span></h2>
-      <p class="ufuq-card__body"><span class="ufuq-en">Every part pictured on its own, in its place and in 3D, with the whole aircraft to move around and pull apart; renders of the model, and the figure atlas made for the handbook.</span><span class="ufuq-ar" lang="ar">كل قطعة مصوَّرة وحدها وفي مكانها وبعرض ثلاثي الأبعاد، مع الطائرة كاملة للتجوّل حولها وتفكيكها؛ وصور للمجسّم، وأطلس الأشكال المعدّ للكتاب.</span></p>
-      <div class="ufuq-card__actions"><a class="ufuq-btn ufuq-btn--secondary" href="09_book_figures/parts/index.html"><span class="ufuq-en">Parts catalogue</span><span class="ufuq-ar" lang="ar">فهرس القطع المصوَّر</span></a><a class="ufuq-btn ufuq-btn--quiet" href="08_realistic_digital_twin/docs/gallery.html"><span class="ufuq-en">Gallery</span><span class="ufuq-ar" lang="ar">المعرض</span></a></div>
+    <article class="way">
+      <h2><span class="ufuq-en">Parts and figures</span><span class="ufuq-ar" lang="ar">القطع والأشكال</span></h2>
+      <div class="way-body">
+        <p><span class="ufuq-en">Every part pictured on its own, in its place and in 3D, with the whole aircraft to move around and pull apart; renders of the model, and the figure atlas made for the handbook.</span><span class="ufuq-ar" lang="ar">كل قطعة مصوَّرة وحدها وفي مكانها وبعرض ثلاثي الأبعاد، مع الطائرة كاملة للتجوّل حولها وتفكيكها؛ وصور للمجسّم، وأطلس الأشكال المعدّ للكتاب.</span></p>
+      </div>
+      <div class="way-actions"><a class="ufuq-btn ufuq-btn--secondary" href="09_book_figures/parts/index.html"><span class="ufuq-en">Parts catalogue</span><span class="ufuq-ar" lang="ar">فهرس القطع المصوَّر</span></a><a class="ufuq-btn ufuq-btn--quiet" href="08_realistic_digital_twin/docs/gallery.html"><span class="ufuq-en">Gallery</span><span class="ufuq-ar" lang="ar">المعرض</span></a></div>
     </article>
   </section>
 
@@ -76,8 +92,10 @@
   </section>
 
   <section aria-labelledby="archive-title" class="archive">
-    <h2 id="archive-title"><span class="ufuq-en">Earlier phases</span><span class="ufuq-ar" lang="ar">المراحل السابقة</span></h2>
-    <p class="archive-note"><span class="ufuq-en">How the project got here. These are archived and are not the current aircraft.</span><span class="ufuq-ar" lang="ar">كيف وصل المشروع إلى هنا. هذه مراحل مؤرشفة وليست الطائرة الحالية.</span></p>
+    <div class="archive-head">
+      <h2 id="archive-title"><span class="ufuq-en">Earlier phases</span><span class="ufuq-ar" lang="ar">المراحل السابقة</span></h2>
+      <p class="archive-note"><span class="ufuq-en">How the project got here. These are archived and are not the current aircraft.</span><span class="ufuq-ar" lang="ar">كيف وصل المشروع إلى هنا. هذه مراحل مؤرشفة وليست الطائرة الحالية.</span></p>
+    </div>
     <ol class="phases" id="phases"></ol>
   </section>
   </div>
@@ -105,12 +123,37 @@
     both(p, H.parts.toLocaleString('en') + ' separate named parts.', H.parts.toLocaleString('en') + ' قطعة مسمّاة مستقلة.');
     p.title = H.parts_from; p.hidden = false;
   }
+  // The plate's callouts. A part is at x, y in the picture and its leader line ends at lx, ly (percent of
+  // the picture); its name is written on the `side` of that point. On a narrow screen the names are a
+  // numbered key under the picture instead, and the numbers stand on the parts.
+  var frame = document.getElementById('plate-frame'), lines = document.getElementById('plate-lines'), key = document.getElementById('plate-parts');
+  (H.plate || []).forEach(function (c, i) {
+    var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', c.x * 14.4); line.setAttribute('y1', c.y * 8);
+    line.setAttribute('x2', c.lx * 14.4); line.setAttribute('y2', c.ly * 8);
+    line.setAttribute('pathLength', '1'); line.style.setProperty('--i', i);
+    lines.appendChild(line);
+    var pin = el('span', 'plate-pin ufuq-num', String(i + 1));
+    pin.setAttribute('aria-hidden', 'true'); pin.style.left = c.x + '%'; pin.style.top = c.y + '%';
+    frame.appendChild(pin);
+    var li = el('li'), a = el('a', 'plate-part plate-part--' + c.side), n = el('span', 'plate-part__n ufuq-num', String(i + 1));
+    a.href = V + '?part=' + encodeURIComponent(c.part);
+    a.style.setProperty('--lx', c.lx + '%'); a.style.setProperty('--ly', c.ly + '%');
+    a.style.setProperty('--room', (c.side === 'right' ? 100 - c.lx : c.lx) + '%'); a.style.setProperty('--i', i);
+    n.setAttribute('aria-hidden', 'true'); a.appendChild(n);
+    both(a, c.en, c.ar);
+    function on(yes) { return function () { line.classList.toggle('is-on', yes); pin.classList.toggle('is-on', yes); }; }
+    a.addEventListener('pointerenter', on(true)); a.addEventListener('pointerleave', on(false));
+    a.addEventListener('focus', on(true)); a.addEventListener('blur', on(false));
+    li.appendChild(a); key.appendChild(li);
+  });
   var ul = document.getElementById('lessons');
   H.lessons.forEach(function (l) {
     var li = el('li'), a = el('a', 'ufuq-link'), ref = el('span', 'ufuq-cite', l.poh);
     a.href = V + '?mode=flight&scenario=' + encodeURIComponent(l.id);
     both(a, l.en.charAt(0).toUpperCase() + l.en.slice(1), l.ar);
-    li.appendChild(a); li.appendChild(ref); ul.appendChild(li);
+    var dots = el('span', 'lesson-dots'); dots.setAttribute('aria-hidden', 'true');
+    li.appendChild(a); li.appendChild(dots); li.appendChild(ref); ul.appendChild(li);
   });
   var ol = document.getElementById('phases');
   H.phases.filter(function (x) { return x.id < '08'; }).forEach(function (x) {

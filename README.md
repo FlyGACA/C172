@@ -31,7 +31,7 @@ Rebuilding the model, the figures or running the tests needs Node and Python 3; 
 
 The repository root is the deployed folder (`c172.flygaca.com`). [`index.html`](index.html) is the front door: it opens the Phase 8 aircraft, links the flight lessons, the pilot's seat, the gallery and the parts index, and lists the earlier phases as an archive. It used to redirect to the archived Phase 6 viewer.
 
-- The facts on the page (the part count, the lessons, the phases) are read from [`site/home-data.js`](site/home-data.js), which `npm run build:site` writes from `RELEASES.md`, `shared/js/lessons.js` and the Phase 8 parts index. `npm run check:site` and `npm test` fail when it is stale.
+- The facts on the page (the part count, the lessons, the phases, and the names of the parts called out on the hero picture) are read from [`site/home-data.js`](site/home-data.js), which `npm run build:site` writes from `RELEASES.md`, `shared/js/lessons.js` and the Phase 8 parts index. `npm run check:site` and `npm test` fail when it is stale.
 - The header, footer, colours and type come from the Ufuq design system, vendored in [`site/ufuq/`](site/ufuq/README.md) and never edited here. The page is in Arabic and English, in a day and a night theme.
 - Who may open the site is set at Cloudflare, not in the pages: [`docs/ACCESS.md`](docs/ACCESS.md).
 
