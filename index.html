@@ -47,7 +47,7 @@
           <a class="plate-art" href="08_realistic_digital_twin/index.html" aria-label="افتح الطائرة" data-label-en="Open the aircraft" data-label-ar="افتح الطائرة"><img src="site/hero.webp" alt="" width="1440" height="800" fetchpriority="high"></a>
           <svg class="plate-lines" id="plate-lines" viewBox="0 0 1440 800" aria-hidden="true" focusable="false"></svg>
         </div>
-        <ol class="plate-parts" id="plate-parts" aria-label="القطع" data-label-en="Parts" data-label-ar="القطع"></ol>
+        <ol class="plate-parts" id="plate-parts" role="list" aria-label="القطع" data-label-en="Parts" data-label-ar="القطع"></ol>
       </div>
       <figcaption class="plate-caption"><span><span class="ufuq-en">Fly GACA · Cessna 172N, 1979</span><span class="ufuq-ar" lang="ar">فلاي قاكا · سيسنا 172N، موديل 1979</span></span><span id="parts" hidden></span></figcaption>
     </figure>
@@ -142,9 +142,11 @@
     a.style.setProperty('--room', (c.side === 'right' ? 100 - c.lx : c.lx) + '%'); a.style.setProperty('--i', i);
     n.setAttribute('aria-hidden', 'true'); a.appendChild(n);
     both(a, c.en, c.ar);
-    function on(yes) { return function () { line.classList.toggle('is-on', yes); pin.classList.toggle('is-on', yes); }; }
-    a.addEventListener('pointerenter', on(true)); a.addEventListener('pointerleave', on(false));
-    a.addEventListener('focus', on(true)); a.addEventListener('blur', on(false));
+    // Marked while the pointer is on it or it has focus: leaving with the pointer must not unmark a focused name.
+    var hover = false, focus = false;
+    function mark() { var yes = hover || focus; line.classList.toggle('is-on', yes); pin.classList.toggle('is-on', yes); }
+    a.addEventListener('pointerenter', function () { hover = true; mark(); }); a.addEventListener('pointerleave', function () { hover = false; mark(); });
+    a.addEventListener('focus', function () { focus = true; mark(); }); a.addEventListener('blur', function () { focus = false; mark(); });
     li.appendChild(a); key.appendChild(li);
   });
   var ul = document.getElementById('lessons');

@@ -83,7 +83,8 @@ body.page > main { flex: 1; }
   .plate-pin { inline-size: 0.5rem; block-size: 0.5rem; font-size: 0; }
   .plate-pin.is-on { outline: 2px solid var(--ufuq-gold); outline-offset: 2px; }
   .plate-parts { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
-  .plate-parts > li { display: contents; }
+  /* The items stay in the list (and in the accessibility tree); each holds only its name, which is placed over the picture. */
+  .plate-parts > li { display: block; }
   .plate-part {
     position: absolute;
     left: var(--lx);

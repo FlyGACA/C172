@@ -49,7 +49,7 @@ test('the hero plate names real parts, read from the parts index', () => {
   const names = partNames(read('08_realistic_digital_twin/docs/06_parts_index.md'));
   assert.equal(names.get('EMPENNAGE.rudder').en, 'Rudder');
   assert.equal(names.get('EMPENNAGE.rudder').ar, 'الدفة');
-  assert.ok(data.plate.length >= 5, 'the plate needs enough callouts to read as a parts plate');
+  assert.equal(data.plate.length, 6, 'the plate calls out six parts; a dropped callout is a change to make on purpose');
   assert.equal(new Set(data.plate.map((c) => c.part)).size, data.plate.length, 'a part is called out once');
   for (const c of data.plate) {
     assert.match(c.part, PART_NAME, `${c.part} is not a name the viewer's ?part= link accepts`);
@@ -66,6 +66,9 @@ test('the home page is one plate and four ways in', () => {
   assert.equal((home.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(home, /<figure class="plate"/, 'the aircraft is shown as a parts plate');
   assert.match(home, /<ol class="plate-parts" id="plate-parts"/, 'the callouts are a list the page fills from site/home-data.js');
+  assert.match(home, /<ol class="plate-parts" id="plate-parts" role="list"/, 'the key stays a list for a screen reader although it has no markers');
+  assert.doesNotMatch(read('site/site.css'), /\.plate-parts\s*>\s*li\s*\{[^}]*display:\s*contents/, 'a list item with display: contents can drop out of the accessibility tree');
+  assert.match(home, /hover \|\| focus/, 'a callout stays marked while it is hovered or focused, whichever ends first');
   assert.match(home, /<img src="site\/hero\.webp"/);
   const ways = [...home.matchAll(/<article class="way"[\s\S]*?<h2[^>]*><span class="ufuq-en">([^<]+)</g)].map((m) => m[1]);
   assert.deepEqual(ways, ['The aircraft', 'Fly it', "The pilot's seat", 'Parts and figures']);
