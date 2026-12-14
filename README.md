@@ -1,3 +1,5 @@
+<p align="center"><img src="site/brand/c172-logo.png" alt="FlyGACA C172 Twin logo" width="200"></p>
+
 # FlyGACA — Cessna 172N Digital Twin
 
 [![CI](https://github.com/FlyGACA/C172/actions/workflows/ci.yml/badge.svg)](https://github.com/FlyGACA/C172/actions/workflows/ci.yml)
