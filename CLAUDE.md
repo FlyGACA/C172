@@ -2,6 +2,30 @@
 
 Guidance for Claude Code in the `FlyGACA/C172` repository.
 
+## What this is
+
+The canonical repository for the FlyGACA **Cessna 172N educational 3D project** (it replaces `n172`): a Blender-built
+airframe, cockpit and engine, browser viewers for each phase, the book figures (`09_book_figures/`) and the training
+handbook (`11_training_handbook/`). The reference aircraft is a 1979 Cessna 172N as a factory-standard educational
+baseline; the configuration of a specific serial number is not verified, so never present it as one. The repository is
+public, and its root is the folder served at `c172.flygaca.com`. Other FlyGACA repositories copy finished files from
+here, so treat committed outputs as published.
+`AGENTS.md` holds the content policies for Markdown.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Preview the site | `python3 -m http.server 8000`, then open `/08_realistic_digital_twin/` |
+| Install | `npm ci` |
+| Unit tests | `npm test` |
+| Site check | `npm run check:site` |
+| Archived packages | `npm run verify:checksums` (when an archived phase package changes) |
+| Browser tests | `npm run test:e2e` (after `npx playwright install chromium`) |
+
+The model, figure, plate and handbook builds need Python 3 and, for some, Blender; the full table is under
+"Development" in `README.md`. They are not pull-request gates.
+
 ## Git & GitHub workflow (all Wakers and agents)
 
 Enforced by branch protection on main; a brief never overrides these rules.
