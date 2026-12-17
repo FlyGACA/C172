@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C172 Twin · توأم سيسنا 172 — Fly GACA</title>
-<meta name="description" content="توأم رقمي تعليمي لطائرة Cessna 172N من فلاي قاكا: الطائرة والقمرة والمحرك ودروس طيران. An educational digital twin of the Cessna 172N.">
+<title>Cessna 172N Digital Twin · توأم سيسنا 172 — FlyGACA</title>
+<meta name="description" content="توأم رقمي تعليمي لطائرة Cessna 172N طراز 1979 من FlyGACA: الطائرة والقمرة والمحرك وسرعات V من دليل التشغيل. Cessna 172N digital twin.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://c172.flygaca.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://c172.flygaca.com/">
+<meta property="og:title" content="Cessna 172N Digital Twin · توأم سيسنا 172 — FlyGACA">
+<meta property="og:description" content="توأم رقمي تعليمي لطائرة Cessna 172N طراز 1979 من FlyGACA: الطائرة والقمرة والمحرك وسرعات V من دليل التشغيل. Cessna 172N digital twin.">
+<meta property="og:site_name" content="FlyGACA">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
 <link rel="icon" href="site/brand/c172-icon-64.png">
 <link rel="apple-touch-icon" href="site/brand/c172-icon-180.png">
 <link rel="stylesheet" href="site/ufuq/ufuq.css">
@@ -92,6 +101,23 @@
     <p><span class="ufuq-en">The reference is a 1979 Cessna 172N in its factory-standard configuration, as an educational baseline; it is not a specific serial number. Every number in the flight model is labelled POH, POH-derived or estimated. The model has no certified fidelity. It is study material, not a flight training device, and not for flight.</span><span class="ufuq-ar" lang="ar">المرجع طائرة سيسنا 172N موديل 1979 بتجهيزها القياسي من المصنع، كأساس تعليمي، وليست طائرة برقم تسلسلي محدّد. كل رقم في نموذج الطيران موسوم بأنه من دليل الطائرة (POH) أو مشتقّ منه أو تقديري. المجسّم بلا دقّة معتمدة. هو مادة دراسية، وليس جهاز تدريب على الطيران، وليس للطيران الفعلي.</span> <a class="ufuq-link" href="08_realistic_digital_twin/docs/08_flight_model.md"><span class="ufuq-en">The flight model and every number</span><span class="ufuq-ar" lang="ar">نموذج الطيران وكل أرقامه</span></a></p>
   </section>
 
+  <section aria-labelledby="vspeeds-title" class="vspeeds">
+    <!-- Generated from content/study-visuals/visuals/v-speeds.json (Cessna 172N POH, 1979, airspeed limitations, p. 2-4 Fig 2-1, and indicator markings, p. 2-5). -->
+    <h2 id="vspeeds-title"><span class="ufuq-en">Cessna 172N airspeed limitations (1979 POH)</span><span class="ufuq-ar" lang="ar">حدود السرعة لطائرة Cessna 172N (دليل التشغيل 1979)</span></h2>
+    <table class="vspeeds-table">
+      <thead><tr><th scope="col"><span class="ufuq-en">Speed</span><span class="ufuq-ar" lang="ar">السرعة</span></th><th scope="col"><span class="ufuq-en">Value</span><span class="ufuq-ar" lang="ar">القيمة</span></th><th scope="col"><span class="ufuq-en">Meaning</span><span class="ufuq-ar" lang="ar">المعنى</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row" dir="ltr">VNE</th><td dir="ltr">160 KIAS</td><td><span class="ufuq-en">Never exceed</span><span class="ufuq-ar" lang="ar">السرعة التي لا يجوز تجاوزها</span></td></tr>
+        <tr><th scope="row" dir="ltr">VNO</th><td dir="ltr">128 KIAS</td><td><span class="ufuq-en">Maximum structural cruising</span><span class="ufuq-ar" lang="ar">أقصى سرعة إبحار هيكلية</span></td></tr>
+        <tr><th scope="row" dir="ltr">VA</th><td dir="ltr">97 KIAS</td><td><span class="ufuq-en">Manoeuvring, at 2300 lb</span><span class="ufuq-ar" lang="ar">سرعة المناورة عند 2300 رطل</span></td></tr>
+        <tr><th scope="row" dir="ltr">VFE</th><td dir="ltr">110 / 85 KIAS</td><td><span class="ufuq-en">With flaps: 10° / 10–40°</span><span class="ufuq-ar" lang="ar">مع القلابات: 10° / 10–40°</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="vspeeds-arcs"><li><span class="ufuq-en">Flap operating range (white)</span><span class="ufuq-ar" lang="ar">نطاق تشغيل القلابات (أبيض)</span>: <span dir="ltr">41–85 KIAS</span></li><li><span class="ufuq-en">Normal operating range (green)</span><span class="ufuq-ar" lang="ar">نطاق التشغيل العادي (أخضر)</span>: <span dir="ltr">47–128 KIAS</span></li><li><span class="ufuq-en">Caution range (yellow)</span><span class="ufuq-ar" lang="ar">نطاق الحذر (أصفر)</span>: <span dir="ltr">128–160 KIAS</span></li><li><span class="ufuq-en">Red line</span><span class="ufuq-ar" lang="ar">الخط الأحمر</span>: <span dir="ltr">160 KIAS</span></li></ul>
+    <p class="vspeeds-note"><span class="ufuq-en">All speeds are indicated airspeed in knots. The arcs are the POH indicator markings; the dial layout is illustrative. Source: Cessna 172N Pilot's Operating Handbook (1979), section 2. Study material only; fly by your aircraft's own approved flight manual.</span><span class="ufuq-ar" lang="ar">جميع السرعات مؤشَّرة بالعقد. الأقواس هي علامات مؤشر دليل الطيران، وتخطيط المؤشر توضيحي. المصدر: دليل تشغيل الطيار لطائرة Cessna 172N (1979)، القسم 2. مادة دراسية فقط؛ اعتمد على دليل الطيران المعتمد لطائرتك.</span></p>
+    <p class="vspeeds-links"><a href="https://flygaca.com/library/"><span class="ufuq-en">GACAR library on FlyGACA</span><span class="ufuq-ar" lang="ar">مكتبة لوائح GACAR في فلاي قاكا</span></a> · <a href="https://flightbag.flygaca.com/"><span class="ufuq-en">FlightBag study pack</span><span class="ufuq-ar" lang="ar">حقيبة الطيار للمذاكرة</span></a></p>
+  </section>
+
   <section aria-labelledby="archive-title" class="archive">
     <div class="archive-head">
       <h2 id="archive-title"><span class="ufuq-en">Earlier phases</span><span class="ufuq-ar" lang="ar">المراحل السابقة</span></h2>
@@ -108,8 +134,10 @@
     <li><a href="https://flygaca.com/"><span class="ufuq-en">Fly GACA</span><span class="ufuq-ar" lang="ar">فلاي قاكا</span></a></li>
   </ul>
   <p><span class="ufuq-en">Educational material. Not a training device and not for flight.</span><span class="ufuq-ar" lang="ar">مادة تعليمية. ليست جهاز تدريب وليست للطيران الفعلي.</span></p>
-  <p lang="en" dir="ltr">Not affiliated with GACA. Always verify against the latest official GACA publication.</p>
-  <p lang="ar" dir="rtl">غير تابعة لـ GACA. تحقّق دائمًا من أحدث منشور رسمي صادر عن GACA.</p>
+  <div data-nosnippet>
+    <p lang="en" dir="ltr">Not affiliated with GACA. Always verify against the latest official GACA publication.</p>
+    <p lang="ar" dir="rtl">غير تابعة لـ GACA. تحقّق دائمًا من أحدث منشور رسمي صادر عن GACA.</p>
+  </div>
 </footer>
 <script src="site/home-data.js"></script>
 <script>

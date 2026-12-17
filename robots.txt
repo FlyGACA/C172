@@ -1,0 +1,5 @@
+# c172.flygaca.com — Cessna 172N digital twin by FlyGACA
+User-agent: *
+Allow: /
+
+Sitemap: https://c172.flygaca.com/sitemap.xml
