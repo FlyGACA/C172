@@ -133,6 +133,13 @@ body.page > main { flex: 1; }
 }
 
 .honesty { max-inline-size: 80ch; }
+.vspeeds { display: grid; gap: var(--ufuq-space-3); }
+.vspeeds h2 { margin: 0; font-family: var(--ufuq-font-display); font-size: var(--ufuq-fs-h3); }
+.vspeeds-table { border-collapse: collapse; width: 100%; max-width: 44rem; }
+.vspeeds-table th, .vspeeds-table td { padding: var(--ufuq-space-2) var(--ufuq-space-3); text-align: start; border-block-end: 1px solid var(--ufuq-border); }
+.vspeeds-arcs { margin: 0; padding-inline-start: var(--ufuq-space-5); }
+.vspeeds-note, .vspeeds-links { margin: 0; color: var(--ufuq-text-muted); font-size: var(--ufuq-fs-sm); }
+
 .archive { display: grid; gap: var(--ufuq-space-4); }
 .archive h2 { margin: 0 0 var(--ufuq-space-1); font-family: var(--ufuq-font-display); font-size: var(--ufuq-fs-h3); }
 .archive-note { margin: 0; color: var(--ufuq-text-muted); font-size: var(--ufuq-fs-sm); }
