@@ -2,6 +2,10 @@
 
 Guidance for Claude Code in the `FlyGACA/C172` repository.
 
+The shared agent rules in `AGENTS.md` are imported here, so Claude Code loads them with this file:
+
+@AGENTS.md
+
 ## What this is
 
 The canonical repository for the FlyGACA **Cessna 172N educational 3D project** (it replaces `n172`): a Blender-built
